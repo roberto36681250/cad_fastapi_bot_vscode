@@ -1,0 +1,50 @@
+### Teste calcular
+POST http://localhost:8080/cad/calcular
+Authorization: Bearer SEU_TOKEN_FORTE
+Content-Type: application/json
+
+{
+  "peso_kg": 80,
+  "glicemia_mg_dl": 520,
+  "k_meq_l": 2.9,
+  "na_meq_l": 130,
+  "cl_meq_l": 98,
+  "hco3_meq_l": 10,
+  "ph": 7.12,
+  "albumina_g_dl": 3.5
+}
+
+### Plano insulina, K baixo
+POST http://localhost:8080/cad/plano-insulina
+Authorization: Bearer SEU_TOKEN_FORTE
+Content-Type: application/json
+
+{"peso_kg":80,"k_meq_l":2.9,"glicemia_mg_dl":520}
+
+### Plano insulina, K ok
+POST http://localhost:8080/cad/plano-insulina
+Authorization: Bearer SEU_TOKEN_FORTE
+Content-Type: application/json
+
+{"peso_kg":80,"k_meq_l":3.6,"glicemia_mg_dl":520}
+
+### Potássio
+POST http://localhost:8080/cad/plano-potassio
+Authorization: Bearer SEU_TOKEN_FORTE
+Content-Type: application/json
+
+{"k_meq_l":2.8}
+
+### Bicarbonato
+POST http://localhost:8080/cad/plano-bicarbonato
+Authorization: Bearer SEU_TOKEN_FORTE
+Content-Type: application/json
+
+{"ph":6.85}
+
+### Resolução
+POST http://localhost:8080/cad/check-resolucao
+Authorization: Bearer SEU_TOKEN_FORTE
+Content-Type: application/json
+
+{"ph":7.34,"hco3_meq_l":19,"ag_normal":true,"glicemia_mg_dl":180}
